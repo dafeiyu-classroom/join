@@ -1,20 +1,31 @@
-name: 申请大肥鱼课堂只读权限
-description: 使用当前 GitHub 账号申请。请保留默认标题，只勾选两项确认。
-title: "[教师申请] 大肥鱼课堂只读权限"
+name: 申请大肥鱼课堂访问权限
+description: 使用当前 GitHub 账号申请。请保留默认标题，选择权限并勾选两项确认。
+title: "[教师申请] 大肥鱼课堂访问权限"
 body:
   - type: markdown
     attributes:
       value: |
         ### 请确认当前登录的是你自己的 GitHub 账号
         **这是公开申请。** GitHub 用户名、申请记录和你在这里填写的内容会公开。请勿填写真实姓名、邮箱、学校、电话或任何学生信息。
-        保留上方的默认标题，勾选下面两项，点击下方的 **Create**（创建）即可。每人只需申请一次。
+        保留上方的默认标题，选择权限并勾选下面两项，点击下方的 **Create**（创建）即可。每人只需申请一次。
         审核通过后，GitHub 会发送组织邀请。请使用同一账号在 7 天内接受。
+  - type: dropdown
+    id: permission
+    attributes:
+      label: 申请权限
+      description: 下载资料请选择只读。共同维护课程才需要编辑。由老师决定实际授权。
+      options:
+        - 只读（查看和下载）
+        - 编辑（共同修改课程）
+      default: 0
+    validations:
+      required: true
   - type: checkboxes
     id: teacher
     attributes:
       label: 申请确认
       options:
-        - label: 我使用当前 GitHub 账号申请大肥鱼课堂的只读访问权限。
+        - label: 我使用当前 GitHub 账号申请大肥鱼课堂访问权限。
           required: true
         - label: 我了解本申请及账号名公开可见，申请中未填写个人或学生资料。
           required: true
